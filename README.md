@@ -12,10 +12,6 @@
   <b>Replace default Register/Login dialog with TextDraw based UI</b>
 </p>
 
-<p align="center">
-  <img src="https://img.youtube.com/vi/DALX8PWtdmM/maxresdefault.jpg" width="80%" alt="Preview Video" />
-</p>
-
 
 ## Features
 
@@ -128,4 +124,3 @@ Notes:
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=100&section=footer" alt="Footer" />
 </p>
-```
