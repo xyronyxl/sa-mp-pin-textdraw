@@ -10,7 +10,6 @@
 
 
 ## Features
-
 | # | Feature | Description |
 |---|---------|-------------|
 | 1 | **TextDraw UI** | Replace dialog with modern visual interface |
@@ -29,13 +28,15 @@
 #include "./Modules/pin_system.pwn"
 ```
 
-2. Replace dialog calls
+### 2. Replace dialog calls
 
+```pawn
 Old Dialog New Function
 ShowDialogToPlayer(playerid, DIALOG_REGISTER) ShowPinUI(playerid, PIN_STATE_REGISTER)
 ShowDialogToPlayer(playerid, DIALOG_LOGIN) ShowPinUI(playerid, PIN_STATE_LOGIN)
+```
 
-3. Add PIN states enum
+### 3. Add PIN states enum
 
 ```pawn
 enum {
@@ -46,26 +47,26 @@ enum {
 }
 ```
 
-4. Initialize on player connect
+### 4. Initialize on player connect
 
 ```pawn
 ResetPlayerPIN(playerid);
 createpintd(playerid);
 ```
 
-5. Handle PIN clicks in OnPlayerClickPlayerTextDraw
+### 5. Handle PIN clicks in OnPlayerClickPlayerTextDraw
 
 ```pawn
 if(HandlePinClicks(playerid, playertextid)) return 1;
 ```
 
-6. Reset on disconnect
+### 6. Reset on disconnect
 
 ```pawn
 ResetPlayerPIN(playerid);
 ```
 
-7. Update account registration thread
+### 7. Update account registration thread
 
 ```pawn
 case THREAD_ACCOUNT_REGISTER:
@@ -75,7 +76,7 @@ case THREAD_ACCOUNT_REGISTER:
 ```
 
 
-How It Works
+### How It Works
 
 ```text
 1. CONNECT   -> Player joins server, PIN UI appears
@@ -85,46 +86,50 @@ How It Works
 ```
 
 
-PIN States
+### PIN States
 
+```pawn
 State Description
 PIN_STATE_REGISTER First PIN entry for new accounts
 PIN_STATE_CONFIRM Confirm PIN matches first entry
 PIN_STATE_LOGIN Existing account PIN verification
+```
 
+### Variables
 
-Variables
-
+```pawn
 Variable Description
 PlayerPINState[playerid] Current PIN state
 PlayerPIN[playerid][5] Stored PIN input
 PlayerConfirmPIN[playerid][5] Confirmation PIN input
 pinTextDraws[playerid][36] TextDraw array
+```
 
+### Dependencies
 
-Dependencies
-
+```pawn
 Plugin Purpose
 Whirlpool PIN hashing
 MySQL Account database
 Streamer TextDraw display
+```
 
 
-Configuration
-
+### Configuration
+```text
 No additional configuration needed. PIN length fixed at 4 digits.
+```
 
-
-Notes
-
+### Notes
+```note
 · PINs are stored using Whirlpool hash
 · Maximum PIN length is 4 digits
 · PIN confirmation required during registration
 · Temporary PIN data cleared after registration
 · Existing account system remains unchanged
+```
 
 
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=100&section=footer" alt="Footer" />
 </p>
-```
