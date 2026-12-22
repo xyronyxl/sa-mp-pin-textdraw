@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=100&section=header" alt="Header" />
-</p>
-
 <h1 align="center">PIN Authentication System</h1>
 
 <p align="center">
